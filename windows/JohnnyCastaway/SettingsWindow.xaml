@@ -1,0 +1,39 @@
+<Window x:Class="JohnnyCastaway.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Johnny Castaway – Einstellungen"
+        Width="440" Height="440"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <TextBlock Text="Johnny Castaway" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="Bildschirmschoner für Windows" Foreground="Gray" Margin="0,-6,0,8" />
+
+        <TextBlock Text="Tageszeit" FontWeight="SemiBold" Margin="0,12,0,4" />
+        <ComboBox x:Name="TimeCombo">
+            <ComboBoxItem Tag="original" Content="Original-Reihenfolge" />
+            <ComboBoxItem Tag="local" Content="Lokale Uhrzeit" />
+        </ComboBox>
+
+        <TextBlock Text="Feiertage" FontWeight="SemiBold" Margin="0,14,0,4" />
+        <ComboBox x:Name="HolidayCombo">
+            <ComboBoxItem Tag="calendar" Content="Kalender (automatisch)" />
+            <ComboBoxItem Tag="none" Content="Keine" />
+            <ComboBoxItem Tag="st-patricks-day" Content="St. Patrick's Day" />
+            <ComboBoxItem Tag="halloween" Content="Halloween" />
+            <ComboBoxItem Tag="christmas" Content="Weihnachten" />
+            <ComboBoxItem Tag="new-year" Content="Neujahr" />
+        </ComboBox>
+
+        <CheckBox x:Name="SoundCheck" Content="Ton (Wellen, Möwen)" Margin="0,16,0,0" />
+        <CheckBox x:Name="ClockCheck" Content="Uhr (Datum/Uhrzeit unten rechts)" Margin="0,6,0,0" />
+        <CheckBox x:Name="CloudsCheck" Content="Wolken ziehen" Margin="0,6,0,0" />
+        <CheckBox x:Name="WavesCheck" Content="Wellen" Margin="0,6,0,0" />
+
+        <TextBlock Text="Einstellungen werden sofort gespeichert." Foreground="Gray" FontSize="11" Margin="0,10,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="SaveButton" Content="Sichern" Width="110" IsDefault="True" Margin="0,0,8,0" />
+            <Button x:Name="CancelButton" Content="Abbrechen" Width="110" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

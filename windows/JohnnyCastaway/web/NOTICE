@@ -1,0 +1,108 @@
+# NOTICE
+
+## Third-Party Intellectual Property
+
+**Johnny Castaway** is a screensaver originally created by **Dynamix, Inc.**,
+a subsidiary of **Sierra On-Line, Inc.**, and was first released in 1992
+(stable release 1.02, 1993). See the
+[Wikipedia article](https://en.wikipedia.org/wiki/Johnny_Castaway) for details.
+
+> *Johnny Castaway* and all associated characters, artwork, audio, and game
+> data are trademarks and copyrighted works of Dynamix, Inc. / Sierra On-Line,
+> Inc. Rights to Sierra On-Line intellectual property were subsequently acquired
+> by **Activision Blizzard, Inc.** (now a subsidiary of **Microsoft Corporation**),
+> which is believed to be the current rights holder.
+
+The software has been commercially unavailable since Sierra Entertainment was
+shut down in 2008. No official freeware or open-source release has ever been
+made by the rights holder. It is widely circulated on abandonware archives. Use
+of the original game data files is your own legal responsibility.
+
+**Supported Game Data:** This engine implementation, including hardcoded audio sample offsets and rendering assumptions, is specifically calibrated for **Johnny Castaway v1.01 (Int. 1.4.93)**. Other builds of the game data may not load correctly or may play incorrect audio samples.
+
+## Original Project
+
+This repository is a hard fork of
+[xesf/castaway](https://github.com/xesf/castaway) by Alexandre Fontoura,
+whose original work is gratefully acknowledged. For a modern desktop viewer capable of inspecting these DGDS assets, see [xesf/dgds-viewer](https://github.com/xesf/dgds-viewer).
+
+## Bundled Font
+
+The interface's handwriting is **Caveat**, Copyright 2014 The Caveat Project Authors
+(https://github.com/googlefonts/caveat), and its screen lettering is **VT323**; both
+are licensed under the SIL Open Font License, Version 1.1, and are bundled unmodified
+from the `@fontsource/caveat` and `@fontsource/vt323` packages, which carry the full
+licence text.
+
+## ScummVM DGDS Behavioral Reference
+
+This project regularly consults the [ScummVM DGDS engine](https://github.com/scummvm/scummvm/tree/master/engines/dgds)
+to identify opcodes and cross-check parser, ADS scheduler, TTM run-flag, timing,
+and composition behavior. In particular, the following upstream files are
+important references:
+
+- [`ads.cpp`](https://github.com/scummvm/scummvm/blob/master/engines/dgds/ads.cpp) — ADS conditions, active-segment evaluation, sequence run flags, and ordering operations;
+- [`ttm.cpp`](https://github.com/scummvm/scummvm/blob/master/engines/dgds/ttm.cpp) — TTM parsing/execution, frame progression, drawing operations, and sequence reset behavior;
+- [`ttm.h`](https://github.com/scummvm/scummvm/blob/master/engines/dgds/ttm.h) — TTM environment, sequence state, and run-type definitions.
+
+ScummVM is distributed under the GNU General Public License, version 3 or
+later; its copyright remains with the ScummVM contributors. This repository
+does not vendor those ScummVM source files. Bottle's JavaScript implementation
+is maintained separately, with behavioral findings captured in local tests and
+documentation. Contributions that copy or adapt upstream code must identify
+that provenance and preserve all applicable license and copyright obligations.
+
+## Special Thanks (from the original project)
+
+- **Jérémie Guillaume** (jno6809) — sharing findings from
+  [jc_reborn](https://github.com/jno6809/jc_reborn)
+- **Hans Milling** (nivs1978) — C# remake
+  [Johnny-Castaway-Open-Source](https://github.com/nivs1978/Johnny-Castaway-Open-Source)
+- **Vasco Costa** (vcosta) and the **ScummVM DGDS contributors** — DGDS engine work in
+  [ScummVM](https://github.com/scummvm/scummvm/tree/master/engines/dgds)
+
+## CRT-Lottes Research Reference
+
+The game and presentation lab share Timothy Lottes' **CRT-Lottes**
+shader, whose preserved source header declares it public domain. The file is
+unchanged from Libretro `glsl-shaders` revision
+`e808ca09c699db7a843154cf7dc4dfd766d18a8a`:
+https://github.com/libretro/glsl-shaders/blob/e808ca09c699db7a843154cf7dc4dfd766d18a8a/crt/shaders/crt-lottes.glsl
+
+See `src/games/johnny/ui/crt/vendor/README.md` for provenance and the browser
+adapter. The experimental VGA beam shader is original code. Creative, VGA beam and CRT-Lottes are selectable optional game models.
+
+
+## Guest Advanced HD Research Pipeline
+
+The development lab contains an experimental WebGL2 port of guest(r)'s
+GPL-2.0-or-later Guest Advanced HD pipeline, pinned to Libretro revision
+`77c52ce6b557bcb81ca298ae01ea955dd2792ba7`. Original headers, preset and shader
+sources are preserved under `tools/presentation-lab/vendor/guest-hd/`, with full
+license text in `COPYING` and corresponding browser adapter/source in the lab.
+The Guest adapter and combined Guest demo are GPL-2.0-or-later; original MIT
+components retain their compatible MIT terms. See the Guest README for scope,
+source/build instructions and validation limits. Optional image LUTs are not
+redistributed pending provenance. The production game does not import Guest.
+
+## PKWARE DCL Decompressor
+
+[`src/dgds/compression/pkware.ts`](src/dgds/compression/pkware.ts) adapts PKWARE Data Compression Library (`implode`) binary and ASCII mode decompression from MIT-licensed [`node-pkware`](https://github.com/arx-tools/node-pkware) (v6.0.0, Copyright (c) 2024 Lajos Mészáros) and [StormLib](https://github.com/ladislav-zezula/StormLib) `pklib` (MIT License, Copyright (c) 1999–2013 Ladislav Zezula; `src/pklib/explode.c` Copyright (c) 2003 Ladislav Zezula), with strict output byte-budget enforcement for browser and CLI extraction. `node-pkware` remains a development dependency solely for cross-checking tests. Both upstream sources carry the MIT permission notice preserved below and in the production bundle:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.

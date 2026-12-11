@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <link rel="manifest" href="manifest.json" />
+        <link rel="shortcut icon" href="favicon.ico" />
+        <title>Johnny Castaway</title>
+        <style>body{-webkit-font-smoothing:antialiased;background-color:#000;margin:0;font-family:sans-serif}.background{background-color:#000;width:640px;height:480px;margin-top:-240px;margin-left:-320px;position:absolute;top:50%;left:50%}#data-error{z-index:10;color:#4a3520;background:#0009;justify-content:center;align-items:center;padding:24px;font-family:VT323,monospace;display:none;position:fixed;inset:0;overflow-y:auto}#data-error.visible{display:flex}#data-error-card{box-sizing:border-box;background:#d4c4a8 linear-gradient(#ffffff14,#5a37190a);border-radius:8px;width:100%;max-width:560px;padding:32px 40px;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 10px 24px #0000007a,0 2px 5px #00000047,inset 0 0 0 2px #8b5a2bc2,inset 0 0 14px #8b5a2b2e}#data-error-card.dragover{filter:brightness(1.1);transform:scale(1.02);box-shadow:0 15px 30px #00000080,0 4px 10px #0000004d,inset 0 0 0 4px #8b5a2b,inset 0 0 20px #8b5a2b66}#data-error h2{color:#8b5a2b;letter-spacing:.02em;margin:0 0 12px;font-family:VT323,monospace;font-size:28px}#data-error p{color:#4a3520;margin:0 0 16px;font-size:18px;line-height:1.4}#data-error .detail{color:#7a5530;margin:8px 0 16px;font-size:16px;font-style:italic}#data-error .detail:empty{display:none}#data-error .instruction{color:#4a3520;text-align:center;background:#f4e4c875;border:2px dashed #8b5a2b66;border-radius:4px;margin-top:24px;padding:16px;font-size:18px;line-height:1.5}#data-error a{color:#2b5a8b;text-decoration:underline}#jc-loading{z-index:2147483000;color:#234e52;letter-spacing:.04em;background:#a9d7d9;flex-direction:column;justify-content:center;align-items:center;gap:14px;font:700 15px/1.3 Trebuchet MS,Arial,sans-serif;transition:opacity .26s;display:flex;position:fixed;inset:0}#jc-loading.is-done{opacity:0;pointer-events:none}.jc-loading-bar{box-sizing:border-box;background:#fff9dc;border:2px solid #22553b;border-radius:8px 5px;width:min(220px,60vw);height:14px;overflow:hidden}.jc-loading-bar:before{content:"";width:var(--jc-loading-progress,6%);background:#e99a32;height:100%;transition:width .3s;display:block}@media (prefers-reduced-motion:reduce){#jc-loading,.jc-loading-bar:before{transition:none}}</style>
+      <script type="module" crossorigin src="/assets/index-BbgER9x1.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-BwIrFvvO.css">
+    </head>
+    <body>
+        <noscript><style>#jc-loading{display:none}</style>You need to enable JavaScript to run this app.</noscript>
+        <!-- Runs without the app: if its script never loads or fails, the cover must still lift. -->
+        <script>
+            setTimeout(function () {
+                var cover = document.getElementById('jc-loading');
+                if (cover) cover.remove();
+            }, 12000);
+        </script>
+        <div id="jc-loading" role="status">
+            <span>Loading Johnny Castaway…</span>
+            <div class="jc-loading-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+
+        <div id="root" class="background">
+            <canvas id="mainCanvas" width="640" height="480" style="position: absolute; z-index: 0"></canvas>
+            <canvas id="canvas" width="640" height="480" style="position: absolute; z-index: 1"></canvas>
+
+            <div id="data-error" role="alert" aria-live="assertive">
+                <div id="data-error-card">
+                    <h2>Ready to cast away?</h2>
+                    <p>
+                        We need the original game files.
+                        Check out the <a href="https://github.com/khawkins98/johnny_web/blob/main/README.md" target="_blank" rel="noopener">README</a>.
+                    </p>
+                    <p class="detail"></p>
+                    <div class="instruction" id="upload-instruction" style="cursor: pointer; transition: background 0.2s, border-color 0.2s;" onmouseover="this.style.background='rgba(244, 228, 200, 0.8)';" onmouseout="this.style.background='rgba(244, 228, 200, 0.46)';">
+                        <strong>Got the original files?</strong><br/>
+                        Add the floppy image ZIP or IMA file. Drag and drop it anywhere!
+                        <input type="file" id="file-picker" accept=".zip,.ima,.img" style="display: none;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="start-matte" aria-hidden="true"><div></div></div>
+        <div id="start-overlay">
+            <button id="start-picture-btn" type="button" aria-label="Play Johnny Castaway" title="Click to play"><canvas id="start-title-picture" role="img" aria-label="Original Johnny Castaway title artwork"></canvas></button>
+            <div id="start-cabinet" class="island-cabinet-art" aria-hidden="true"><span class="island-cabinet-face"></span><span class="island-cabinet-controls"></span></div>
+            <div id="start-actions">
+                <a id="start-project-link" class="start-brand island-art-control" href="https://www.allaboutken.com/posts/20261019-johnny-castaway-browser/" target="_blank" rel="noopener noreferrer" aria-label="About Johnny Web (opens in a new tab)">
+                    <img class="island-control-label" src="/assets/title-C2DIJB3l.webp" alt="Johnny Web"><span>About the project ↗</span>
+                </a>
+                <button id="start-play-btn" class="start-action island-art-control">
+                    <span class="start-object island-object island-object--picture" aria-hidden="true"></span><strong class="island-control-label">Play</strong><small>Back to island time</small>
+                </button>
+                <button id="start-settings-btn" class="start-action secondary island-art-control">
+                    <span class="start-object island-object island-object--options" aria-hidden="true"></span><strong class="island-control-label">Options</strong><small>Make yourself at home</small>
+                </button>
+                <button
+                    id="start-help-btn"
+                    class="start-action secondary island-art-control"
+                    aria-expanded="false"
+                    aria-controls="start-help"
+                    aria-label="About Johnny Castaway"
+                >
+                    <span class="start-object island-object island-object--book" aria-hidden="true"></span><strong class="island-control-label">About</strong><small>Life on the island</small>
+                </button>
+                <div id="start-help" role="note">
+                    <strong>Johnny Castaway</strong> follows the original story and clock, with an optional illustrated TV and controls.
+                    Use <strong>Options</strong> to change sound, picture and time settings; your choices are remembered.
+                    <strong>Log</strong> visits days and gags, and <strong>Timeline</strong> explores the story.
+                    <strong>Space</strong> pauses, <strong>F</strong> fills the page with Johnny, and <strong>H</strong> toggles Island TV.
+
+                </div>
+            </div>
+        </div>
+
+    </body>
+</html>
